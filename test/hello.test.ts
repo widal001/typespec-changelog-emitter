@@ -1,10 +1,10 @@
+import { it, describe } from "vitest";
 import { strictEqual } from "node:assert";
-import { describe, it } from "node:test";
-import { emit } from "./test-host.js";
+import { emitWithoutVersioning } from "./tester.js";
 
 describe("hello", () => {
   it("emit output.txt with content hello world", async () => {
-    const results = await emit(`op test(): void;`);
-    strictEqual(results["output.txt"], "Hello world\n");
+    const outputs = await emitWithoutVersioning(`op test(): void;`);
+    strictEqual(outputs["output.txt"], "Hello world\n");
   });
 });
