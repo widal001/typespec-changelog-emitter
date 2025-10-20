@@ -14,21 +14,24 @@
     }
   },
   "peerDependencies": {
-    "@typespec/compiler": "latest"
+    "@typespec/compiler": "^1.0.0",
+    "@typespec/versioning": "^0.75.0"
   },
   "devDependencies": {
     "@types/node": "latest",
     "@typescript-eslint/eslint-plugin": "^8.15.0",
     "@typescript-eslint/parser": "^8.15.0",
+    "@typespec/compiler": "^1.0.0",
     "eslint": "^9.15.0",
-    "@typespec/compiler": "latest",
+    "prettier": "^3.3.3",
     "typescript": "^5.3.3",
-    "prettier": "^3.3.3"
+    "vitest": "^3.2.4"
   },
   "scripts": {
     "build": "tsc",
     "watch": "tsc --watch",
-    "test": "npm run build && node --test dist/test**/*.test.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "lint": "eslint src/ test/ --report-unused-disable-directives --max-warnings=0",
     "lint:fix": "eslint . --report-unused-disable-directives --fix",
     "format": "prettier .  --write",
