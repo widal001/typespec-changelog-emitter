@@ -1,9 +1,21 @@
 import { it, describe } from "vitest";
-import { strictEqual } from "node:assert";
-import { emitWithVersioning } from "./tester.js";
+import { strictEqual, deepStrictEqual } from "node:assert";
+import { emit } from "./tester.js";
 
-describe("versioning", () => {
-  it("should create separate files for each version", async () => {
+describe("without versions", () => {
+  it("should emit a single file with all operations", async () => {
+    const outputs = await emit(`
+      namespace Service {
+        op test(): void;
+        op test2(): void;
+      }
+    `);
+    strictEqual(outputs["output.txt"], "Operations found:\n- test\n- test2\n");
+  });
+});
+
+describe("with versions", () => {
+  it("should emit separate files for each version", async () => {
     const code = `
       @versioned(Versions)
       namespace Service {
@@ -20,23 +32,11 @@ describe("versioning", () => {
       }
     `;
 
-    const outputs = await emitWithVersioning(code);
-
-    // Check if separate files were created for each version
-    if (Array.isArray(outputs)) {
-      const v1File = outputs.find(
-        (output: any) => output.path === "service.v1.txt"
-      );
-      const v2File = outputs.find(
-        (output: any) => output.path === "service.v2.txt"
-      );
-
-      strictEqual(v1File?.content, "Version 1 content\n");
-      strictEqual(v2File?.content, "Version 2 content\n");
-    } else {
-      // If outputs is not an array, check for versioned files
-      strictEqual(outputs["service.v1.txt"], "Version 1 content\n");
-      strictEqual(outputs["service.v2.txt"], "Version 2 content\n");
-    }
+    const outputs = await emit(code);
+    strictEqual(Object.keys(outputs).length, 2);
+    deepStrictEqual(
+      Object.keys(outputs).sort(),
+      ["Service.v1.output.txt", "Service.v2.output.txt"].sort()
+    );
   });
 });
