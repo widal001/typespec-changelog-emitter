@@ -1,4 +1,10 @@
-/** Tests tracking changes with the @Versioning.madeRequired and @Versioning.madeOptional decorator. */
+/** Tests logging changes to `ModelProperty` with the following decorators:
+ * - @Versioning.added
+ * - @Versioning.removed
+ * - @Versioning.madeRequired
+ * - @Versioning.madeOptional
+ * - @Versioning.typeChangedFrom
+ */
 
 import { it, describe } from "vitest";
 import { emitAndValidate } from "./tester.js";
@@ -7,8 +13,8 @@ import { emitAndValidate } from "./tester.js";
 // # Added
 // #########################################################
 
-describe.skip("Props - Log @added()", () => {
-  it("Should log when a field is added", async () => {
+describe("Props - Log @added()", () => {
+  it("should log when a property is added", async () => {
     const code = `
       @versioned(Versions)
       namespace Service {
@@ -39,7 +45,7 @@ describe.skip("Props - Log @added()", () => {
     });
   });
 
-  it("Should log multiple additions in the same version", async () => {
+  it("should log multiple additions in the same version", async () => {
     const code = `
       @versioned(Versions)
       namespace Service {
@@ -77,8 +83,8 @@ describe.skip("Props - Log @added()", () => {
 // # Removed
 // #########################################################
 
-describe.skip("Props - Log @removed()", () => {
-  it("Should log when a field is removed", async () => {
+describe("Props - Log @removed()", () => {
+  it("should log when a property is removed", async () => {
     const code = `
       @versioned(Versions)
       namespace Service {
@@ -109,7 +115,7 @@ describe.skip("Props - Log @removed()", () => {
     });
   });
 
-  it("Should log multiple removals in the same version", async () => {
+  it("should log multiple removals in the same version", async () => {
     const code = `
       @versioned(Versions)
       namespace Service {
@@ -148,8 +154,8 @@ describe.skip("Props - Log @removed()", () => {
 // # Made required
 // #########################################################
 
-describe.skip("Props - Log @madeRequired()", () => {
-  it("Should log when a field is made required", async () => {
+describe("Props - Log @madeRequired()", () => {
+  it("should log when a property is made required", async () => {
     const code = `
       @versioned(Versions)
       namespace Service {
@@ -186,8 +192,8 @@ describe.skip("Props - Log @madeRequired()", () => {
 // # Made optional
 // #########################################################
 
-describe.skip("Props - Log @madeOptional()", () => {
-  it("Should log when a field is made optional", async () => {
+describe("Props - Log @madeOptional()", () => {
+  it("should log when a property is made optional", async () => {
     const code = `
       @versioned(Versions)
       namespace Service {
@@ -225,7 +231,7 @@ describe.skip("Props - Log @madeOptional()", () => {
 // #########################################################
 
 describe.skip("Props - Log @typeChangedFrom()", () => {
-  it("Should log when a field type is changed", async () => {
+  it("should log when a property type is changed", async () => {
     const code = `
       @versioned(Versions)
       namespace Service {
@@ -257,7 +263,7 @@ describe.skip("Props - Log @typeChangedFrom()", () => {
     });
   });
 
-  it("Should log multiple type changes to the same property", async () => {
+  it("should log multiple type changes to the same property", async () => {
     const code = `
       @versioned(Versions)
       namespace Service {

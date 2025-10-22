@@ -1,6 +1,7 @@
-/** Tests the following versioning decorators applied to models:
+/** Tests logging changes to `Model` with the following decorators:
  * - @Versioning.added
  * - @Versioning.removed
+ * - @Versioning.renamedFrom
  */
 
 import { it, describe } from "vitest";

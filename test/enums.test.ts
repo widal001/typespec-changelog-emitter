@@ -1,3 +1,9 @@
+/** Tests logging changes to `Enum` with the following decorators:
+ * - @Versioning.added
+ * - @Versioning.removed
+ * - @Versioning.renamedFrom
+ */
+
 import { it, describe } from "vitest";
 import { emitAndValidate } from "./tester.js";
 
@@ -5,8 +11,8 @@ import { emitAndValidate } from "./tester.js";
 // # Added
 // #########################################################
 
-describe.skip("Enums - Log @added()", () => {
-  it("Should exclude Versions from the changelog", async () => {
+describe("Enums - Log @added()", () => {
+  it("should exclude Versions from the changelog", async () => {
     const code = `
             @versioned(Versions)
             namespace Service {
@@ -33,7 +39,7 @@ describe.skip("Enums - Log @added()", () => {
     });
   });
 
-  it("Should log multiple enums in different versions", async () => {
+  it("should log multiple enums in different versions", async () => {
     const code = `
       @versioned(Versions)
       namespace Service {
@@ -91,8 +97,8 @@ describe.skip("Enums - Log @added()", () => {
 // # Removed
 // #########################################################
 
-describe.skip("Enums - Log @removed()", () => {
-  it("Should log when an enum is removed", async () => {
+describe("Enums - Log @removed()", () => {
+  it("should log when an enum is removed", async () => {
     const code = `
       @versioned(Versions)
       namespace Service {
@@ -124,7 +130,7 @@ describe.skip("Enums - Log @removed()", () => {
     });
   });
 
-  it("Should log multiple removals in the same version", async () => {
+  it("should log multiple removals in the same version", async () => {
     const code = `
       @versioned(Versions)
       namespace Service {
@@ -180,7 +186,7 @@ describe.skip("Enums - Log @removed()", () => {
 // #########################################################
 
 describe.skip("Enums - Log @renamedFrom()", () => {
-  it("Should log when an enum is renamed", async () => {
+  it("should log when an enum is renamed", async () => {
     const code = `
       @versioned(Versions)
       namespace Service {
@@ -212,7 +218,7 @@ describe.skip("Enums - Log @renamedFrom()", () => {
     });
   });
 
-  it("Should log multiple renamings of the same enum", async () => {
+  it("should log multiple renamings of the same enum", async () => {
     const code = `
       @versioned(Versions)
       namespace Service {

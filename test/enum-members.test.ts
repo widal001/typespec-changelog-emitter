@@ -1,4 +1,9 @@
-/** Tests tracking changes with enum members using versioning decorators. */
+/** Tests logging changes to `EnumMember` with the following decorators:
+ * - @Versioning.added
+ * - @Versioning.removed
+ * - @Versioning.renamedFrom
+ * - @Versioning.typeChangedFrom
+ */
 
 import { it, describe } from "vitest";
 import { emitAndValidate } from "./tester.js";
@@ -7,8 +12,8 @@ import { emitAndValidate } from "./tester.js";
 // # Added
 // #########################################################
 
-describe.skip("Enum Members - Log @added()", () => {
-  it("Should log when an enum member is added", async () => {
+describe("Enum members - Log @added()", () => {
+  it("should log when an enum member is added", async () => {
     const code = `
       @versioned(Versions)
       namespace Service {
@@ -40,7 +45,7 @@ describe.skip("Enum Members - Log @added()", () => {
     });
   });
 
-  it("Should log multiple enum members added in the same version", async () => {
+  it("should log multiple enum members added in the same version", async () => {
     const code = `
       @versioned(Versions)
       namespace Service {
@@ -74,7 +79,7 @@ describe.skip("Enum Members - Log @added()", () => {
     });
   });
 
-  it("Should log enum members added across multiple versions", async () => {
+  it("should log enum members added across multiple versions", async () => {
     const code = `
       @versioned(Versions)
       namespace Service {
@@ -118,8 +123,8 @@ describe.skip("Enum Members - Log @added()", () => {
 // # Removed
 // #########################################################
 
-describe.skip("Enum Members - Log @removed()", () => {
-  it("Should log when an enum member is removed", async () => {
+describe("Enum members - Log @removed()", () => {
+  it("should log when an enum member is removed", async () => {
     const code = `
       @versioned(Versions)
       namespace Service {
@@ -151,7 +156,7 @@ describe.skip("Enum Members - Log @removed()", () => {
     });
   });
 
-  it("Should log multiple enum members removed in the same version", async () => {
+  it("should log multiple enum members removed in the same version", async () => {
     const code = `
       @versioned(Versions)
       namespace Service {
@@ -190,8 +195,8 @@ describe.skip("Enum Members - Log @removed()", () => {
 // # Renamed
 // #########################################################
 
-describe.skip("Enum Members - Log @renamedFrom()", () => {
-  it("Should log when an enum member is renamed", async () => {
+describe.skip("Enum members - Log @renamedFrom()", () => {
+  it("should log when an enum member is renamed", async () => {
     const code = `
       @versioned(Versions)
       namespace Service {
@@ -223,7 +228,7 @@ describe.skip("Enum Members - Log @renamedFrom()", () => {
     });
   });
 
-  it("Should log multiple renamings of the same enum member", async () => {
+  it("should log multiple renamings of the same enum member", async () => {
     const code = `
       @versioned(Versions)
       namespace Service {
@@ -266,8 +271,8 @@ describe.skip("Enum Members - Log @renamedFrom()", () => {
 // # Type Changed
 // #########################################################
 
-describe.skip("Enum Members - Log @typeChangedFrom()", () => {
-  it("Should log when an enum member type is changed", async () => {
+describe.skip("Enum members - Log @typeChangedFrom()", () => {
+  it("should log when an enum member type is changed", async () => {
     const code = `
       @versioned(Versions)
       namespace Service {
@@ -300,7 +305,7 @@ describe.skip("Enum Members - Log @typeChangedFrom()", () => {
     });
   });
 
-  it("Should log multiple type changes to the same enum member", async () => {
+  it("should log multiple type changes to the same enum member", async () => {
     const code = `
       @versioned(Versions)
       namespace Service {
