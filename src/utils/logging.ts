@@ -15,14 +15,9 @@ export namespace Log {
    * Mirrors the @Versioning.added decorator functionality.
    * @param targetType - The type of target being added
    * @param targetName - The name of the target
-   * @param parentName - Optional parent name (for properties, members, etc.)
    * @returns Formatted message string
    */
-  export function added(
-    targetType: TargetType,
-    targetName: string,
-    parentName?: string
-  ): string {
+  export function added(targetType: TargetType, targetName: string): string {
     // Special case for Schema types (Model and Enum)
     if (targetType === "Schema") {
       return "Schema created";
@@ -37,14 +32,9 @@ export namespace Log {
    * Mirrors the @Versioning.removed decorator functionality.
    * @param targetType - The type of target being removed
    * @param targetName - The name of the target
-   * @param parentName - Optional parent name (for properties, members, etc.)
    * @returns Formatted message string
    */
-  export function removed(
-    targetType: TargetType,
-    targetName: string,
-    parentName?: string
-  ): string {
+  export function removed(targetType: TargetType, targetName: string): string {
     // Special case for Schema types (Model and Enum)
     if (targetType === "Schema") {
       return "Removed schema";
@@ -80,14 +70,12 @@ export namespace Log {
    * @param targetType - The type of target being renamed
    * @param oldName - The old name of the target
    * @param newName - The new name of the target
-   * @param parentName - Optional parent name (for properties, members, etc.)
    * @returns Formatted message string
    */
   export function renamedFrom(
     targetType: TargetType,
     oldName: string,
-    newName: string,
-    parentName?: string
+    newName: string
   ): string {
     // For all types, use the template with the targetType value
     return `Renamed ${targetType} from \`${oldName}\` to \`${newName}\``;

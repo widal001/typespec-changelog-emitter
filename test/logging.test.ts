@@ -47,10 +47,10 @@ describe("Logging utils", () => {
     });
 
     it("should handle parent name parameter (even though not used in current implementation)", () => {
-      expect(Log.added(TargetType.ModelProperty, "name", "User")).toBe(
+      expect(Log.added(TargetType.ModelProperty, "name")).toBe(
         "Added `name` field"
       );
-      expect(Log.added(TargetType.EnumMember, "active", "Status")).toBe(
+      expect(Log.added(TargetType.EnumMember, "active")).toBe(
         "Added `active` member"
       );
     });
@@ -87,10 +87,10 @@ describe("Logging utils", () => {
     });
 
     it("should handle parent name parameter (even though not used in current implementation)", () => {
-      expect(Log.removed(TargetType.ModelProperty, "name", "User")).toBe(
+      expect(Log.removed(TargetType.ModelProperty, "name")).toBe(
         "Removed `name` field"
       );
-      expect(Log.removed(TargetType.EnumMember, "active", "Status")).toBe(
+      expect(Log.removed(TargetType.EnumMember, "active")).toBe(
         "Removed `active` member"
       );
     });
@@ -149,15 +149,10 @@ describe("Logging utils", () => {
 
     it("should handle parent name parameter (even though not used in current implementation)", () => {
       expect(
-        Log.renamedFrom(TargetType.ModelProperty, "oldName", "newName", "User")
+        Log.renamedFrom(TargetType.ModelProperty, "oldName", "newName")
       ).toBe("Renamed field from `oldName` to `newName`");
       expect(
-        Log.renamedFrom(
-          TargetType.EnumMember,
-          "oldActive",
-          "newActive",
-          "Status"
-        )
+        Log.renamedFrom(TargetType.EnumMember, "oldActive", "newActive")
       ).toBe("Renamed member from `oldActive` to `newActive`");
     });
   });
