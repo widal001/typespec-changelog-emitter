@@ -6,6 +6,6 @@ import {
 import { fileURLToPath } from "url";
 
 export const EmitterTestTestLibrary: TypeSpecTestLibrary = createTestLibrary({
-  name: "emitter-test",
+  name: "typespec-versioning-changelog",
   packageRoot: resolvePath(fileURLToPath(import.meta.url), "../../../../"),
 });

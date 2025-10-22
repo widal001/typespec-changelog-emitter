@@ -12,12 +12,12 @@ export const outputPath = "changelog.json";
 export const EmitterTester = createTester(
   resolvePath(import.meta.dirname, ".."),
   {
-    libraries: ["@typespec/versioning", "emitter-test"],
+    libraries: ["@typespec/versioning", "typespec-versioning-changelog"],
   }
 )
   .importLibraries()
   .using("Versioning")
-  .emit("emitter-test");
+  .emit("typespec-versioning-changelog");
 
 // #########################################################
 // # Emitter functions

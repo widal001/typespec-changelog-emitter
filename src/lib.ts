@@ -1,7 +1,7 @@
 import { createTypeSpecLibrary } from "@typespec/compiler";
 
 export const $lib = createTypeSpecLibrary({
-  name: "emitter-test",
+  name: "typespec-versioning-changelog",
   diagnostics: {},
 });
 
