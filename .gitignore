@@ -5,5 +5,8 @@
 tsp-output/
 dist/
 
+# Publishable package
+*.tgz
+
 # Dependency directories
 node_modules/
