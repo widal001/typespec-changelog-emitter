@@ -4,12 +4,13 @@
  */
 
 import { it, describe } from "vitest";
-import { deepStrictEqual } from "node:assert";
-import { emit } from "./tester.js";
+import { emitAndValidate } from "./tester.js";
 
-const outputPath = "changelog.json";
+// #########################################################
+// # Added
+// #########################################################
 
-describe("Models - Log @Versioning.added()", () => {
+describe("Models - Log @added()", () => {
   it("should create a log entry for each model", async () => {
     const code = `
     @versioned(Versions)
@@ -32,9 +33,7 @@ describe("Models - Log @Versioning.added()", () => {
     }
     `;
 
-    const outputs = await emit(code);
-    const changelog = JSON.parse(outputs[outputPath]);
-    deepStrictEqual(changelog, {
+    await emitAndValidate(code, {
       User: [
         {
           version: "v1",
@@ -65,9 +64,7 @@ describe("Models - Log @Versioning.added()", () => {
       }
     `;
 
-    const outputs = await emit(code);
-    const changelog = JSON.parse(outputs[outputPath]);
-    deepStrictEqual(changelog, {
+    await emitAndValidate(code, {
       User: [
         {
           version: "v1",
@@ -101,9 +98,7 @@ describe("Models - Log @Versioning.added()", () => {
       }
     `;
 
-    const outputs = await emit(code);
-    const changelog = JSON.parse(outputs[outputPath]);
-    deepStrictEqual(changelog, {
+    await emitAndValidate(code, {
       User: [
         {
           version: "v1",
@@ -120,7 +115,11 @@ describe("Models - Log @Versioning.added()", () => {
   });
 });
 
-describe("Models - Log @Versioning.removed()", () => {
+// #########################################################
+// # Removed
+// #########################################################
+
+describe("Models - Log @removed()", () => {
   it("should create a log entry for each model", async () => {
     const code = `
       @versioned(Versions)
@@ -139,9 +138,7 @@ describe("Models - Log @Versioning.removed()", () => {
       }
     `;
 
-    const outputs = await emit(code);
-    const changelog = JSON.parse(outputs[outputPath]);
-    deepStrictEqual(changelog, {
+    await emitAndValidate(code, {
       User: [
         {
           version: "v1",
@@ -156,7 +153,11 @@ describe("Models - Log @Versioning.removed()", () => {
   });
 });
 
-describe("Models - Log @Versioning.renamedFrom()", () => {
+// #########################################################
+// # Renamed
+// #########################################################
+
+describe("Models - Log @renamedFrom()", () => {
   it.skip("should include both the old and new model names", async () => {
     const code = `
       @versioned(Versions)
@@ -175,9 +176,7 @@ describe("Models - Log @Versioning.renamedFrom()", () => {
       }
     `;
 
-    const outputs = await emit(code);
-    const changelog = JSON.parse(outputs[outputPath]);
-    deepStrictEqual(changelog, {
+    await emitAndValidate(code, {
       User: [
         {
           version: "v1",
@@ -211,9 +210,7 @@ describe("Models - Log @Versioning.renamedFrom()", () => {
       }
     `;
 
-    const outputs = await emit(code);
-    const changelog = JSON.parse(outputs[outputPath]);
-    deepStrictEqual(changelog, {
+    await emitAndValidate(code, {
       User: [
         {
           version: "v1",
