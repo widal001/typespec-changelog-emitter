@@ -6,6 +6,9 @@
 
 import { it, describe } from "vitest";
 import { emitAndValidate } from "./tester.js";
+import { Log, TargetType } from "../src/index.js";
+
+const enumType = TargetType.Enum;
 
 // #########################################################
 // # Added
@@ -33,7 +36,7 @@ describe("Enums - Log @added()", () => {
       Status: [
         {
           version: "v1",
-          changes: ["Schema created"],
+          changes: [Log.added(enumType, "Status")],
         },
       ],
     });
@@ -74,19 +77,19 @@ describe("Enums - Log @added()", () => {
       Status: [
         {
           version: "v1",
-          changes: ["Schema created"],
+          changes: [Log.added(enumType, "Status")],
         },
       ],
       Priority: [
         {
           version: "v2",
-          changes: ["Schema created"],
+          changes: [Log.added(enumType, "Status")],
         },
       ],
       Category: [
         {
           version: "v3",
-          changes: ["Schema created"],
+          changes: [Log.added(enumType, "Status")],
         },
       ],
     });
@@ -120,11 +123,11 @@ describe("Enums - Log @removed()", () => {
       Status: [
         {
           version: "v1",
-          changes: ["Schema created"],
+          changes: [Log.added(enumType, "Status")],
         },
         {
           version: "v2",
-          changes: ["Removed schema"],
+          changes: [Log.removed(enumType, "Status")],
         },
       ],
     });
@@ -160,21 +163,21 @@ describe("Enums - Log @removed()", () => {
       Status: [
         {
           version: "v1",
-          changes: ["Schema created"],
+          changes: [Log.added(enumType, "Status")],
         },
         {
           version: "v2",
-          changes: ["Removed schema"],
+          changes: [Log.removed(enumType, "Status")],
         },
       ],
       Priority: [
         {
           version: "v1",
-          changes: ["Schema created"],
+          changes: [Log.added(enumType, "Status")],
         },
         {
           version: "v2",
-          changes: ["Removed schema"],
+          changes: [Log.removed(enumType, "Status")],
         },
       ],
     });
@@ -208,11 +211,11 @@ describe.skip("Enums - Log @renamedFrom()", () => {
       Status: [
         {
           version: "v1",
-          changes: ["Schema created"],
+          changes: [Log.added(enumType, "Status")],
         },
         {
           version: "v2",
-          changes: ["Renamed schema from `UserStatus` to `Status`"],
+          changes: [Log.renamedFrom(enumType, "UserStatus", "Status")],
         },
       ],
     });
@@ -242,15 +245,15 @@ describe.skip("Enums - Log @renamedFrom()", () => {
       Status: [
         {
           version: "v1",
-          changes: ["Schema created"],
+          changes: [Log.added(enumType, "Status")],
         },
         {
           version: "v2",
-          changes: ["Renamed schema from `UserStatus` to `AccountStatus`"],
+          changes: [Log.renamedFrom(enumType, "UserStatus", "AccountStatus")],
         },
         {
           version: "v3",
-          changes: ["Renamed schema from `AccountStatus` to `Status`"],
+          changes: [Log.renamedFrom(enumType, "AccountStatus", "Status")],
         },
       ],
     });

@@ -8,6 +8,10 @@
 
 import { it, describe } from "vitest";
 import { emitAndValidate } from "./tester.js";
+import { Log, TargetType } from "../src/index.js";
+
+const modelType = TargetType.Model;
+const propType = TargetType.ModelProperty;
 
 // #########################################################
 // # Added
@@ -35,11 +39,11 @@ describe("Props - Log @added()", () => {
       User: [
         {
           version: "v1",
-          changes: ["Schema created"],
+          changes: [Log.added(modelType, "User")],
         },
         {
           version: "v2",
-          changes: ["Added `name` field"],
+          changes: [Log.added(propType, "name")],
         },
       ],
     });
@@ -68,11 +72,11 @@ describe("Props - Log @added()", () => {
       User: [
         {
           version: "v1",
-          changes: ["Schema created"],
+          changes: [Log.added(modelType, "User")],
         },
         {
           version: "v2",
-          changes: ["Added `name` field", "Added `age` field"],
+          changes: [Log.added(propType, "name"), Log.added(propType, "age")],
         },
       ],
     });
@@ -105,11 +109,11 @@ describe("Props - Log @removed()", () => {
       User: [
         {
           version: "v1",
-          changes: ["Schema created"],
+          changes: [Log.added(modelType, "User")],
         },
         {
           version: "v2",
-          changes: ["Removed `name` field"],
+          changes: [Log.removed(propType, "name")],
         },
       ],
     });
@@ -139,11 +143,14 @@ describe("Props - Log @removed()", () => {
       User: [
         {
           version: "v1",
-          changes: ["Schema created"],
+          changes: [Log.added(modelType, "User")],
         },
         {
           version: "v2",
-          changes: ["Removed `name` field", "Removed `age` field"],
+          changes: [
+            Log.removed(propType, "name"),
+            Log.removed(propType, "age"),
+          ],
         },
       ],
     });
@@ -177,11 +184,11 @@ describe("Props - Log @madeRequired()", () => {
       User: [
         {
           version: "v1",
-          changes: ["Schema created"],
+          changes: [Log.added(modelType, "User")],
         },
         {
           version: "v2",
-          changes: ["Made `name` field required"],
+          changes: [Log.madeRequired("name")],
         },
       ],
     });
@@ -215,11 +222,11 @@ describe("Props - Log @madeOptional()", () => {
       User: [
         {
           version: "v1",
-          changes: ["Schema created"],
+          changes: [Log.added(modelType, "User")],
         },
         {
           version: "v2",
-          changes: ["Made `name` field optional"],
+          changes: [Log.madeOptional("name")],
         },
       ],
     });
@@ -243,7 +250,7 @@ describe.skip("Props - Log @typeChangedFrom()", () => {
         @added(Versions.v1)
         model User {
           id: string;
-          @typeChangedFrom(Versions.v2, "string")
+          @typeChangedFrom(Versions.v2, string)
           name: int32;
         }
       }
@@ -253,11 +260,11 @@ describe.skip("Props - Log @typeChangedFrom()", () => {
       User: [
         {
           version: "v1",
-          changes: ["Schema created"],
+          changes: [Log.added(modelType, "User")],
         },
         {
           version: "v2",
-          changes: ["Type changed from `string` to `int32`"],
+          changes: [Log.typeChangedFrom(propType, "string", "int32")],
         },
       ],
     });
@@ -287,15 +294,15 @@ describe.skip("Props - Log @typeChangedFrom()", () => {
       User: [
         {
           version: "v1",
-          changes: ["Schema created"],
+          changes: [Log.added(modelType, "User")],
         },
         {
           version: "v2",
-          changes: ["Type changed from `boolean` to `integer`"],
+          changes: [Log.typeChangedFrom(propType, "boolean", "integer")],
         },
         {
           version: "v3",
-          changes: ["Type changed from `integer` to `string`"],
+          changes: [Log.typeChangedFrom(propType, "integer", "string")],
         },
       ],
     });

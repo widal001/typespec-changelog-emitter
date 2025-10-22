@@ -2,11 +2,14 @@
  * - @Versioning.added
  * - @Versioning.removed
  * - @Versioning.renamedFrom
- * - @Versioning.typeChangedFrom
  */
 
 import { it, describe } from "vitest";
 import { emitAndValidate } from "./tester.js";
+import { Log, TargetType } from "../src/index.js";
+
+const enumType = TargetType.Enum;
+const enumMemberType = TargetType.EnumMember;
 
 // #########################################################
 // # Added
@@ -35,11 +38,11 @@ describe("Enum members - Log @added()", () => {
       Status: [
         {
           version: "v1",
-          changes: ["Schema created"],
+          changes: [Log.added(enumType, "Status")],
         },
         {
           version: "v2",
-          changes: ["Added `inactive` member"],
+          changes: [Log.added(enumMemberType, "inactive")],
         },
       ],
     });
@@ -69,11 +72,14 @@ describe("Enum members - Log @added()", () => {
       Priority: [
         {
           version: "v1",
-          changes: ["Schema created"],
+          changes: [Log.added(enumType, "Status")],
         },
         {
           version: "v2",
-          changes: ["Added `medium` member", "Added `high` member"],
+          changes: [
+            Log.added(enumMemberType, "medium"),
+            Log.added(enumMemberType, "high"),
+          ],
         },
       ],
     });
@@ -104,15 +110,15 @@ describe("Enum members - Log @added()", () => {
       Category: [
         {
           version: "v1",
-          changes: ["Schema created"],
+          changes: [Log.added(enumType, "Status")],
         },
         {
           version: "v2",
-          changes: ["Added `work` member"],
+          changes: [Log.added(enumMemberType, "work")],
         },
         {
           version: "v3",
-          changes: ["Added `education` member"],
+          changes: [Log.added(enumMemberType, "education")],
         },
       ],
     });
@@ -146,11 +152,11 @@ describe("Enum members - Log @removed()", () => {
       Status: [
         {
           version: "v1",
-          changes: ["Schema created"],
+          changes: [Log.added(enumType, "Status")],
         },
         {
           version: "v2",
-          changes: ["Removed `inactive` member"],
+          changes: [Log.removed(enumMemberType, "inactive")],
         },
       ],
     });
@@ -180,11 +186,14 @@ describe("Enum members - Log @removed()", () => {
       Priority: [
         {
           version: "v1",
-          changes: ["Schema created"],
+          changes: [Log.added(enumType, "Status")],
         },
         {
           version: "v2",
-          changes: ["Removed `medium` member", "Removed `high` member"],
+          changes: [
+            Log.removed(enumMemberType, "medium"),
+            Log.removed(enumMemberType, "high"),
+          ],
         },
       ],
     });
@@ -218,11 +227,11 @@ describe.skip("Enum members - Log @renamedFrom()", () => {
       Status: [
         {
           version: "v1",
-          changes: ["Schema created"],
+          changes: [Log.added(enumType, "Status")],
         },
         {
           version: "v2",
-          changes: ["Renamed `disabled` member to `inactive`"],
+          changes: [Log.renamedFrom(enumMemberType, "disabled", "inactive")],
         },
       ],
     });
@@ -252,91 +261,15 @@ describe.skip("Enum members - Log @renamedFrom()", () => {
       Priority: [
         {
           version: "v1",
-          changes: ["Schema created"],
+          changes: [Log.added(enumType, "Status")],
         },
         {
           version: "v2",
-          changes: ["Renamed `normal` member to `standard`"],
+          changes: [Log.renamedFrom(enumMemberType, "normal", "standard")],
         },
         {
           version: "v3",
-          changes: ["Renamed `standard` member to `medium`"],
-        },
-      ],
-    });
-  });
-});
-
-// #########################################################
-// # Type Changed
-// #########################################################
-
-describe.skip("Enum members - Log @typeChangedFrom()", () => {
-  it("should log when an enum member type is changed", async () => {
-    const code = `
-      @versioned(Versions)
-      namespace Service {
-        enum Versions {
-          v1,
-          v2,
-        }
-
-        @added(Versions.v1)
-        enum Status {
-          @typeChangedFrom(Versions.v2, "string")
-          active: "active",
-        }
-      }
-    `;
-
-    await emitAndValidate(code, {
-      Status: [
-        {
-          version: "v1",
-          changes: ["Schema created"],
-        },
-        {
-          version: "v2",
-          changes: [
-            "Type changed from `string` to `string` for `active` member",
-          ],
-        },
-      ],
-    });
-  });
-
-  it("should log multiple type changes to the same enum member", async () => {
-    const code = `
-      @versioned(Versions)
-      namespace Service {
-        enum Versions {
-          v1,
-          v2,
-          v3,
-        }
-
-        @added(Versions.v1)
-        enum Priority {
-          @typeChangedFrom(Versions.v2, "int32")
-          @typeChangedFrom(Versions.v3, "string")
-          low: 1,
-        }
-      }
-    `;
-
-    await emitAndValidate(code, {
-      Priority: [
-        {
-          version: "v1",
-          changes: ["Schema created"],
-        },
-        {
-          version: "v2",
-          changes: ["Type changed from `int32` to `string` for `low` member"],
-        },
-        {
-          version: "v3",
-          changes: ["Type changed from `string` to `int32` for `low` member"],
+          changes: [Log.renamedFrom(enumMemberType, "standard", "medium")],
         },
       ],
     });

@@ -2,6 +2,8 @@ import { EmitContext, Model, ModelProperty } from "@typespec/compiler";
 import { getAddedOnVersions, getRemovedOnVersions } from "@typespec/versioning";
 import { ChangelogEntry } from "../types.js";
 import { getOrCreateEntry } from "./index.js";
+import { Log } from "./logging.js";
+import { TargetType } from "../types.js";
 
 // #############################################################################
 // # Public model logger
@@ -103,14 +105,14 @@ function logModelAdditions(
   if (modelAddedVersions && modelAddedVersions.length > 0) {
     for (const version of modelAddedVersions) {
       const entry = getOrCreateEntry(modelChangelog, version.name);
-      entry.changes.push("Schema created");
+      entry.changes.push(Log.added(TargetType.Model, model.name));
     }
   } else {
     // If no explicit @added, assume it was created in the first version
     const firstVersion = allVersions[0];
     if (firstVersion) {
       const entry = getOrCreateEntry(modelChangelog, firstVersion.name);
-      entry.changes.push("Schema created");
+      entry.changes.push(Log.added(TargetType.Model, model.name));
     }
   }
 }
@@ -127,7 +129,7 @@ function logModelRemovals(
   if (modelRemovedVersions && modelRemovedVersions.length > 0) {
     for (const version of modelRemovedVersions) {
       const entry = getOrCreateEntry(modelChangelog, version.name);
-      entry.changes.push("Removed schema");
+      entry.changes.push(Log.removed(TargetType.Model, model.name));
     }
   }
 }
@@ -148,7 +150,7 @@ function logModelPropertyAdditions(
   if (propertyAddedVersions && propertyAddedVersions.length > 0) {
     for (const version of propertyAddedVersions) {
       const entry = getOrCreateEntry(modelChangelog, version.name);
-      entry.changes.push(`Added \`${property.name}\` field`);
+      entry.changes.push(Log.added(TargetType.ModelProperty, property.name));
     }
   }
 }
@@ -168,7 +170,7 @@ function logModelPropertyRemovals(
   if (propertyRemovedVersions && propertyRemovedVersions.length > 0) {
     for (const version of propertyRemovedVersions) {
       const entry = getOrCreateEntry(modelChangelog, version.name);
-      entry.changes.push(`Removed \`${property.name}\` field`);
+      entry.changes.push(Log.removed(TargetType.ModelProperty, property.name));
     }
   }
 }
@@ -194,7 +196,7 @@ function logModelPropertyMadeRequired(
         ) {
           const versionName = versionArg.value.name;
           const entry = getOrCreateEntry(modelChangelog, versionName);
-          entry.changes.push(`Made \`${property.name}\` field required`);
+          entry.changes.push(Log.madeRequired(property.name));
         }
       }
     }
@@ -222,7 +224,7 @@ function logModelPropertyMadeOptional(
         ) {
           const versionName = versionArg.value.name;
           const entry = getOrCreateEntry(modelChangelog, versionName);
-          entry.changes.push(`Made \`${property.name}\` field optional`);
+          entry.changes.push(Log.madeOptional(property.name));
         }
       }
     }

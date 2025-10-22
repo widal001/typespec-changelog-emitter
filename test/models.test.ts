@@ -6,6 +6,9 @@
 
 import { it, describe } from "vitest";
 import { emitAndValidate } from "./tester.js";
+import { Log, TargetType } from "../src/index.js";
+
+const modelType = TargetType.Model;
 
 // #########################################################
 // # Added
@@ -38,13 +41,13 @@ describe("Models - Log @added()", () => {
       User: [
         {
           version: "v1",
-          changes: ["Schema created"],
+          changes: [Log.added(modelType, "User")],
         },
       ],
       Car: [
         {
           version: "v1",
-          changes: ["Schema created"],
+          changes: [Log.added(modelType, "User")],
         },
       ],
     });
@@ -69,7 +72,7 @@ describe("Models - Log @added()", () => {
       User: [
         {
           version: "v1",
-          changes: ["Schema created"],
+          changes: [Log.added(modelType, "User")],
         },
       ],
     });
@@ -103,13 +106,13 @@ describe("Models - Log @added()", () => {
       User: [
         {
           version: "v1",
-          changes: ["Schema created"],
+          changes: [Log.added(modelType, "User")],
         },
       ],
       Car: [
         {
           version: "v3",
-          changes: ["Schema created"],
+          changes: [Log.added(modelType, "User")],
         },
       ],
     });
@@ -143,11 +146,11 @@ describe("Models - Log @removed()", () => {
       User: [
         {
           version: "v1",
-          changes: ["Schema created"],
+          changes: [Log.added(modelType, "User")],
         },
         {
           version: "v2",
-          changes: ["Removed schema"],
+          changes: [Log.removed(modelType, "User")],
         },
       ],
     });
@@ -181,11 +184,11 @@ describe("Models - Log @renamedFrom()", () => {
       User: [
         {
           version: "v1",
-          changes: ["Schema created"],
+          changes: [Log.added(modelType, "User")],
         },
         {
           version: "v2",
-          changes: ["Renamed schema from `Person` to `User`"],
+          changes: [Log.renamedFrom(modelType, "Person", "User")],
         },
       ],
     });
@@ -215,15 +218,15 @@ describe("Models - Log @renamedFrom()", () => {
       User: [
         {
           version: "v1",
-          changes: ["Schema created"],
+          changes: [Log.added(modelType, "User")],
         },
         {
           version: "v2",
-          changes: ["Renamed schema from `Person` to `AccountOwner`"],
+          changes: [Log.renamedFrom(modelType, "Person", "AccountOwner")],
         },
         {
           version: "v3",
-          changes: ["Renamed schema from `AccountOwner` to `User`"],
+          changes: [Log.renamedFrom(modelType, "AccountOwner", "User")],
         },
       ],
     });

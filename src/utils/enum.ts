@@ -2,6 +2,8 @@ import { EmitContext, Enum, EnumMember } from "@typespec/compiler";
 import { getAddedOnVersions, getRemovedOnVersions } from "@typespec/versioning";
 import { ChangelogEntry } from "../types.js";
 import { getOrCreateEntry } from "./index.js";
+import { Log } from "./logging.js";
+import { TargetType } from "../types.js";
 
 // #############################################################################
 // # Public enum logger
@@ -103,14 +105,14 @@ function logEnumAdditions(
   if (enumAddedVersions && enumAddedVersions.length > 0) {
     for (const version of enumAddedVersions) {
       const entry = getOrCreateEntry(enumChangelog, version.name);
-      entry.changes.push("Schema created");
+      entry.changes.push(Log.added(TargetType.Enum, enumType.name));
     }
   } else {
     // If no explicit @added, assume it was created in the first version
     const firstVersion = allVersions[0];
     if (firstVersion) {
       const entry = getOrCreateEntry(enumChangelog, firstVersion.name);
-      entry.changes.push("Schema created");
+      entry.changes.push(Log.added(TargetType.Enum, enumType.name));
     }
   }
 }
@@ -127,7 +129,7 @@ function logEnumRemovals(
   if (enumRemovedVersions && enumRemovedVersions.length > 0) {
     for (const version of enumRemovedVersions) {
       const entry = getOrCreateEntry(enumChangelog, version.name);
-      entry.changes.push("Removed schema");
+      entry.changes.push(Log.removed(TargetType.Enum, enumType.name));
     }
   }
 }
@@ -148,7 +150,7 @@ function logEnumMemberAdditions(
   if (memberAddedVersions && memberAddedVersions.length > 0) {
     for (const version of memberAddedVersions) {
       const entry = getOrCreateEntry(enumChangelog, version.name);
-      entry.changes.push(`Added \`${member.name}\` member`);
+      entry.changes.push(Log.added(TargetType.EnumMember, member.name));
     }
   }
 }
@@ -165,7 +167,7 @@ function logEnumMemberRemovals(
   if (memberRemovedVersions && memberRemovedVersions.length > 0) {
     for (const version of memberRemovedVersions) {
       const entry = getOrCreateEntry(enumChangelog, version.name);
-      entry.changes.push(`Removed \`${member.name}\` member`);
+      entry.changes.push(Log.removed(TargetType.EnumMember, member.name));
     }
   }
 }
